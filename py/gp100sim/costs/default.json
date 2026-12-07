@@ -1,0 +1,19 @@
+{
+  "_comment": "Performance model constants (see c/sim_perf.c). Units of a cost are 10,000 pedal cycles. calibrate.py + fit.py write a measured.json like this one.",
+  "params": {
+    "cpu_mhz": 600,
+    "base_cycles": 82700,
+    "usb_u": 0.27,
+    "usb_sigma": 0.05,
+    "usb_binterval": 1,
+    "usb_cost_scale": 1.0,
+    "jitter": 0.015,
+    "cold_cache_blocks": 4,
+    "cold_cache_factor": 1.5,
+    "nam_units": 31,
+    "nam_cab_factor": 1.25,
+    "main_loop_pass_cycles": 1500,
+    "main_loop_work_cycles": 20000
+  },
+  "effect_costs": {}
+}

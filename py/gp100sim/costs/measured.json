@@ -1,0 +1,29 @@
+{
+ "_comment": "fitted from a calibration run of 2026-12-07T08:41:04",
+ "params": {
+  "usb_u": 0.267,
+  "usb_sigma": 0.053,
+  "jitter": 0.036,
+  "main_loop_pass_cycles": 35173,
+  "main_loop_work_cycles": 35173,
+  "base_cycles": 79238,
+  "nam_units": 29.3,
+  "nam_cab_factor": 3.35
+ },
+ "effect_costs": {
+  "0:0": 2.2,
+  "1:0": 21.8,
+  "2:0": 15.0,
+  "3:0": 0.3,
+  "4:0": 5.4,
+  "5:0": 1.4,
+  "6:0": 4.3,
+  "7:0": 8.2,
+  "8:0": 5.3,
+  "2:12": 25.3,
+  "2:18": 18.0,
+  "2:11": 22.9,
+  "2:32": 19.9,
+  "2:36": 19.5
+ }
+}

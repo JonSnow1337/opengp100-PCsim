@@ -1,0 +1,718 @@
+{
+ "date": "2026-12-07T08:41:04",
+ "hello": {
+  "protocol": 6,
+  "max_blocks": 8,
+  "chunk_bytes": 96,
+  "chunks": 9,
+  "record_bytes": 782
+ },
+ "start_position": 94,
+ "nam_capture_slot": 1,
+ "rounds": [
+  {
+   "usb_audio": false,
+   "chains": [
+    {
+     "name": "empty",
+     "blocks": [],
+     "refused": null,
+     "cpu_last": 9.1,
+     "cpu_peak": 13.1,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 15507.0,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "Pre FX: COMP",
+     "blocks": [
+      [
+       0,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 11.6,
+     "cpu_peak": 16.1,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 15022.0,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "Distortion: Penesas",
+     "blocks": [
+      [
+       1,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 34.1,
+     "cpu_peak": 37.1,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 11409.4,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "Amplifier: Tweedy",
+     "blocks": [
+      [
+       2,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 26.3,
+     "cpu_peak": 26.3,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 13543.2,
+     "audio_blocks_per_s": 689.4,
+     "seconds": 3.0
+    },
+    {
+     "name": "Noise reduction: Gate 1",
+     "blocks": [
+      [
+       3,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 9.5,
+     "cpu_peak": 14.2,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 15357.5,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "Cabinet: TWD 2x12",
+     "blocks": [
+      [
+       4,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 15.3,
+     "cpu_peak": 16.7,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 14406.7,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "Equalizer: EQ 1",
+     "blocks": [
+      [
+       5,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 10.7,
+     "cpu_peak": 12.1,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 15166.9,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "Modulation: A-Chorus",
+     "blocks": [
+      [
+       6,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 14.0,
+     "cpu_peak": 19.2,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 14421.2,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "Delay: Sweet",
+     "blocks": [
+      [
+       7,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 18.5,
+     "cpu_peak": 22.1,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 13933.0,
+     "audio_blocks_per_s": 689.2,
+     "seconds": 3.0
+    },
+    {
+     "name": "Reverb: Room",
+     "blocks": [
+      [
+       8,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 15.2,
+     "cpu_peak": 18.8,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 14466.0,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "heavy amp: UK 50JP",
+     "blocks": [
+      [
+       2,
+       12
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 38.2,
+     "cpu_peak": 42.3,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 10767.5,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "heavy amp: Foxy 30TB",
+     "blocks": [
+      [
+       2,
+       18
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 29.8,
+     "cpu_peak": 34.1,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 11789.1,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "heavy amp: UK 45",
+     "blocks": [
+      [
+       2,
+       11
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 35.4,
+     "cpu_peak": 40.7,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 11297.8,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "heavy amp: Mess DualV",
+     "blocks": [
+      [
+       2,
+       32
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 31.9,
+     "cpu_peak": 36.0,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 11818.8,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "heavy amp: Mess DualM",
+     "blocks": [
+      [
+       2,
+       36
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 31.5,
+     "cpu_peak": 35.1,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 11826.1,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "NAM",
+     "blocks": [
+      [
+       0,
+       21
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 42.7,
+     "cpu_peak": 46.7,
+     "nam_peak": 36.5,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 9004.0,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "NAM + cabinet",
+     "blocks": [
+      [
+       0,
+       21
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 63.5,
+     "cpu_peak": 63.7,
+     "nam_peak": 37.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 6338.4,
+     "audio_blocks_per_s": 689.2,
+     "seconds": 3.0
+    },
+    {
+     "name": "8 blocks",
+     "blocks": [
+      [
+       3,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "refused": "the pedal does not have enough processing power for that effect in this preset. Remove or change another effect first",
+     "cpu_last": 69.0,
+     "cpu_peak": 74.4,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 5800.6,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    }
+   ]
+  },
+  {
+   "usb_audio": true,
+   "chains": [
+    {
+     "name": "empty",
+     "blocks": [],
+     "refused": null,
+     "cpu_last": 11.9,
+     "cpu_peak": 22.2,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 15241.5,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "Pre FX: COMP",
+     "blocks": [
+      [
+       0,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 18.3,
+     "cpu_peak": 26.6,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 13783.1,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "Distortion: Penesas",
+     "blocks": [
+      [
+       1,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 41.9,
+     "cpu_peak": 52.6,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 9580.5,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "Amplifier: Tweedy",
+     "blocks": [
+      [
+       2,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 36.1,
+     "cpu_peak": 45.7,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 11491.7,
+     "audio_blocks_per_s": 689.2,
+     "seconds": 3.0
+    },
+    {
+     "name": "Noise reduction: Gate 1",
+     "blocks": [
+      [
+       3,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 14.6,
+     "cpu_peak": 22.6,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 14860.4,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "Cabinet: TWD 2x12",
+     "blocks": [
+      [
+       4,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 19.0,
+     "cpu_peak": 28.9,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 13540.2,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "Equalizer: EQ 1",
+     "blocks": [
+      [
+       5,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 17.2,
+     "cpu_peak": 22.6,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 14743.1,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "Modulation: A-Chorus",
+     "blocks": [
+      [
+       6,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 22.8,
+     "cpu_peak": 42.3,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 11702.1,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "Delay: Sweet",
+     "blocks": [
+      [
+       7,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 29.3,
+     "cpu_peak": 40.2,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 12216.1,
+     "audio_blocks_per_s": 689.0,
+     "seconds": 3.0
+    },
+    {
+     "name": "Reverb: Room",
+     "blocks": [
+      [
+       8,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 20.9,
+     "cpu_peak": 31.0,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 13863.1,
+     "audio_blocks_per_s": 689.2,
+     "seconds": 3.0
+    },
+    {
+     "name": "heavy amp: UK 50JP",
+     "blocks": [
+      [
+       2,
+       12
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 52.1,
+     "cpu_peak": 58.7,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 8493.3,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "heavy amp: Foxy 30TB",
+     "blocks": [
+      [
+       2,
+       18
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 37.1,
+     "cpu_peak": 48.2,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 10026.0,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.0
+    },
+    {
+     "name": "heavy amp: UK 45",
+     "blocks": [
+      [
+       2,
+       11
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 46.7,
+     "cpu_peak": 62.3,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 7672.3,
+     "audio_blocks_per_s": 689.0,
+     "seconds": 3.0
+    },
+    {
+     "name": "heavy amp: Mess DualV",
+     "blocks": [
+      [
+       2,
+       32
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 37.7,
+     "cpu_peak": 50.7,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 9459.7,
+     "audio_blocks_per_s": 689.2,
+     "seconds": 3.0
+    },
+    {
+     "name": "heavy amp: Mess DualM",
+     "blocks": [
+      [
+       2,
+       36
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 40.9,
+     "cpu_peak": 47.2,
+     "nam_peak": 0.0,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 10179.3,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "NAM",
+     "blocks": [
+      [
+       0,
+       21
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 61.3,
+     "cpu_peak": 72.2,
+     "nam_peak": 59.7,
+     "late_blocks": 0,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 3964.0,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.0
+    },
+    {
+     "name": "NAM + cabinet",
+     "blocks": [
+      [
+       0,
+       21
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "refused": null,
+     "cpu_last": 73.9,
+     "cpu_peak": 94.5,
+     "nam_peak": 56.9,
+     "late_blocks": 2,
+     "over_budget_blocks": 0,
+     "main_loops_per_s": 532.4,
+     "audio_blocks_per_s": 688.9,
+     "seconds": 3.01
+    },
+    {
+     "name": "8 blocks",
+     "blocks": [
+      [
+       3,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "refused": "the pedal does not have enough processing power for that effect in this preset. Remove or change another effect first",
+     "cpu_last": 81.9,
+     "cpu_peak": 121.8,
+     "nam_peak": 0.0,
+     "late_blocks": 2167,
+     "over_budget_blocks": 922,
+     "main_loops_per_s": 5.0,
+     "audio_blocks_per_s": 689.1,
+     "seconds": 3.42
+    }
+   ]
+  }
+ ]
+}
