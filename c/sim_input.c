@@ -143,7 +143,20 @@ void GP100_RhythmClockGetPlayerClock(gp100_rhythm_clock_t *clock)
     clock->set_tempo_bpm = rhythm_tempo; clock->drain_pending = rhythm_drain; clock->context = NULL;
 }
 
-/* One 100 us tick: ADC pair, control scan (every second tick = 200 us), rhythm clock. */
+/* QTMR runs independently even when input scans coalesce. */
+void sim_rhythm_100us(void)
+{
+    if (s_rhythmRunning && s_tempo)
+    {
+        s_rhythmAccUs += 100.0;
+        uint32_t hz = GP100_RhythmClockTimerHz();
+        uint32_t us = 60000000u / ((uint32_t)s_tempo * GP100_RHYTHM_TICKS_PER_QUARTER);
+        double periodUs = (uint64_t)us * hz / 1000000u * 1000000.0 / hz;
+        while (s_rhythmAccUs >= periodUs) { s_rhythmAccUs -= periodUs; ++s_rhythmPending; }
+    }
+}
+
+/* One 100 us tick: ADC pair, control scan (every second tick = 200 us). */
 void sim_tick_100us(void)
 {
     ++s_tickCount;
@@ -164,12 +177,6 @@ void sim_tick_100us(void)
         uint16_t pair[GP100_ADC_CHANNEL_COUNT] = {0u, s_expression};
         ++s_pairs;
         if (s_analogCb) s_analogCb(pair, s_pairs, s_analogUser);
-    }
-    if (s_rhythmRunning && s_tempo)
-    {
-        s_rhythmAccUs += 100.0;
-        double periodUs = (double)(60000000u / ((uint32_t)s_tempo * GP100_RHYTHM_TICKS_PER_QUARTER));
-        while (s_rhythmAccUs >= periodUs) { s_rhythmAccUs -= periodUs; ++s_rhythmPending; }
     }
     if ((s_tickCount & 1u) == 0u)
     {

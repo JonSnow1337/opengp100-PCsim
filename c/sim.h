@@ -55,7 +55,8 @@ uint32_t sim_budget_cycles(void);
 void sim_audio_boundary(void);       /* one 64-frame block boundary (called by the core) */
 double sim_next_block_cycle(void);
 void sim_audio_isr_done_hook(void);
-void sim_tick_100us(void);           /* input scan + ADC + rhythm tick (sim_input.c / sim_misc.c) */
+void sim_rhythm_100us(void);
+void sim_tick_100us(void);           /* input scan + ADC (sim_input.c / sim_misc.c) */
 
 /* ---- audio (sim_audio.c) ---- */
 typedef void (*sim_block_hook_t)(uint32_t index, uint32_t cycles, int late, uint32_t mainPasses);

@@ -124,6 +124,7 @@ static void fire_events(void)
         }
         if (s_nextTick <= sim_cycles)
         {
+            sim_rhythm_100us();
             if (s_tickPending) ++s_ticksMissed;
             s_tickPending = true;
             s_nextTick += s_tickPeriod;
