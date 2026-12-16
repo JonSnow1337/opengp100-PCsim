@@ -94,21 +94,26 @@ def heavy_chains(pedal, count, seed):
         yield chain
 
 
-def test_no_preset_can_lock_the_pedal(sim, pedal):
+@pytest.mark.parametrize("usb_limit", [36, 45])
+def test_no_preset_can_lock_the_pedal(sim, pedal, usb_limit):
     """Many heavy presets built standalone (right up to the limit), then USB audio starts, and presets are recalled while
-    it streams. Never a crackle in steady state, never a dead UI."""
+    it streams. Never a dead UI. At 36 units also never a crackle in steady state; the default (45) is a compromise the
+    owner chose after pedal tests, the model may crackle on the very worst chains there."""
+    pedal.set_dsp_limits(76, usb_limit)
     worst = {"peak": 0, "loops": 1e9}
     for n, chain in enumerate(heavy_chains(pedal, 60, seed=3)):
         sim.usb_audio(False)
         sim.run(0.3)
         sim.usb_audio(True)
         m = measure(sim, seconds=1.0, settle=0.5)
-        assert m["late"] == 0, (n, chain, m)
+        if usb_limit <= 36:
+            assert m["late"] == 0, (n, chain, m)
         assert m["loops"] > 1000, (n, chain, m)
         worst["peak"] = max(worst["peak"], m["peak"])
         worst["loops"] = min(worst["loops"], m["loops"])
         sim.usb_audio(False)
-    assert worst["peak"] < 100, worst
+    if usb_limit <= 36:
+        assert worst["peak"] < 100, worst
 
 
 def test_usb_sound_card_off_refuses_streams(sim, pedal):
