@@ -11,6 +11,7 @@ import json
 import os
 import subprocess
 import shutil
+import struct
 import sys
 import threading
 import time
@@ -157,9 +158,14 @@ class LoadGraph(QtWidgets.QWidget):
 
 
 class Window(QtWidgets.QMainWindow):
-    def __init__(self, sim: Sim, live: Live, args):
+    restartWith = QtCore.Signal(list)         # from the server thread: restart the sim with these extra arguments
+    installLine = QtCore.Signal(str)          # progress text of "Install firmware file..."
+
+    def __init__(self, sim: Sim, live: Live, args, pedal=None):
         super().__init__()
-        self.sim, self.live, self.args = sim, live, args
+        self.sim, self.live, self.args, self.pedal = sim, live, args, pedal
+        self.restartWith.connect(self.restart)
+        self.installLine.connect(lambda text: self.tweak_status.setText(text))
         self.namer = effect_namer()
         self.io_lock = threading.Lock()
         self.server = None
@@ -400,6 +406,16 @@ class Window(QtWidgets.QMainWindow):
             b.clicked.connect(slot)
             row2.addWidget(b)
         v.addLayout(row2)
+        row3 = QtWidgets.QHBoxLayout()
+        self.recovery_btn = QtWidgets.QPushButton("Enter recovery mode")
+        self.install_btn = QtWidgets.QPushButton("Send firmware file (.bin)...")
+        for b, slot in ((self.recovery_btn, self.toggle_recovery), (self.install_btn, self.install_firmware)):
+            b.setFocusPolicy(Qt.NoFocus)
+            b.clicked.connect(slot)
+            row3.addWidget(b)
+        v.addLayout(row3)
+        self.mode_label = QtWidgets.QLabel("")
+        v.addWidget(self.mode_label)
         self.tweak_status = QtWidgets.QLabel("")
         v.addWidget(self.tweak_status)
         v.addStretch(1)
@@ -435,9 +451,10 @@ class Window(QtWidgets.QMainWindow):
     def restart(self, extra=()):
         self.live.stop()
         argv = [a for a in sys.argv[1:] if a not in ("--fresh",)]
-        while "--import-backup" in argv:                 # drop an earlier one together with its value
-            i = argv.index("--import-backup")
-            del argv[i:i + 2]
+        for option in ("--import-backup", "--flash-patch"):      # drop an earlier one together with its value
+            while option in argv:
+                i = argv.index(option)
+                del argv[i:i + 2]
         # sys.argv[0] is the path of __main__.py when started with -m: run it as a module again, or the relative imports fail
         # Popen quotes arguments with spaces correctly on Windows (os.execv does not); this process ends at once so the flash file is free
         subprocess.Popen([sys.executable, "-m", "gp100sim"] + argv + list(extra))
@@ -450,6 +467,46 @@ class Window(QtWidgets.QMainWindow):
         if path:
             self.restart(["--import-backup", path])
 
+    def toggle_recovery(self):
+        """Like the pedal: while in recovery it only answers the updater (the app's Update tab sees "Pedal in recovery mode")."""
+        if self.pedal is None:
+            return
+        if self.pedal.mode == "recovery":
+            self.pedal.leave_recovery()
+        else:
+            self.pedal.enter_recovery()
+        self.refresh_mode()
+
+    def refresh_mode(self):
+        recovery = self.pedal is not None and self.pedal.mode == "recovery"
+        self.recovery_btn.setText("Leave recovery mode" if recovery else "Enter recovery mode")
+        if self.pedal is not None and self.pedal.mode == "foreign":
+            self.mode_label.setText(f"<b style='color:#e0a030'>{self.pedal.foreign.upper()} firmware is in slot B</b> (not simulated "
+                                    "here; the PC version of it runs on its own). The pedal has no USB and no answers. "
+                                    "\"Enter recovery mode\" is the footswitch combo at power-on; from there install OpenGP100.")
+            return
+        self.mode_label.setText("<b style='color:#e0a030'>RECOVERY MODE</b>: the firmware is not answering. Send a firmware "
+                                "file here or from the app's Update pedal tab." if recovery else "")
+
+    def install_firmware(self):
+        """Send an update file through the same updater and USB path the app uses (over the sim's own TCP port)."""
+        path, _ = QtWidgets.QFileDialog.getOpenFileName(self, "OpenGP100 firmware file", "", "Firmware (*.bin);;All files (*)")
+        if not path or not self.args.port:
+            return
+        os.environ["GP100_EDITOR_CONNECTOR"] = "gp100sim.app_connector:connect"
+        os.environ["GP100_SIM_PORT"] = str(self.args.port)
+        self.install_btn.setEnabled(False)
+
+        def work():
+            try:
+                from gp100mods import pedal
+                pedal.install(Path(path), lambda m: self.installLine.emit(str(m)))
+            except Exception as e:                       # noqa: BLE001
+                self.installLine.emit(f"Install failed: {e}")
+            self.install_btn.setEnabled(True)
+            self.refresh_mode()
+        threading.Thread(target=work, daemon=True).start()
+
     def start_fresh(self):
         if QtWidgets.QMessageBox.question(self, "Start over", "Throw away the sim's presets and settings and start from the "
                                           "factory image?") == QtWidgets.QMessageBox.Yes:
@@ -458,7 +515,7 @@ class Window(QtWidgets.QMainWindow):
     # ---- periodic update
     def start_server(self, port):
         try:
-            self.server = SimServer(self.sim, port, io_lock=self.io_lock)
+            self.server = SimServer(self.sim, port, io_lock=self.io_lock, pedal=self.pedal)
         except OSError as e:
             self.audio_status.setText(f"SysEx port {port} not available: {e}")
             return
@@ -471,6 +528,7 @@ class Window(QtWidgets.QMainWindow):
 
     def tick(self):
         self.screen.refresh()
+        self.refresh_mode()
         s = self.sim.stats()
         now = time.monotonic()
         late_new = s["late"] > self.last_late
@@ -539,6 +597,7 @@ def main(argv=None):
     ap.add_argument("--port", type=int, default=DEFAULT_PORT, help="SysEx TCP port (0 = off)")
     ap.add_argument("--model", type=Path, help="performance model JSON")
     ap.add_argument("--import-backup", type=Path, help="first put this .ogpbackup (pedal user data) into the flash image")
+    ap.add_argument("--flash-patch", type=Path, help="first write what the sim's recovery received into the flash image")
     ap.add_argument("--screenshot", type=Path, help="run 3 s, save the window to this PNG and quit (tests)")
     a = ap.parse_args(argv)
     flash = a.flash or default_flash(a.fresh)
@@ -551,6 +610,18 @@ def main(argv=None):
         except (SystemExit, ValueError, OSError) as e:
             import_msg = f"Backup import failed: {e}"
             print(import_msg, file=sys.stderr)
+    if a.flash_patch:
+        from .recovery import apply_patch
+        try:
+            image = bytearray(flash.read_bytes())
+            apply_patch(image, json.loads(a.flash_patch.read_text()))
+            flash.write_bytes(bytes(image))
+            import_msg = "Firmware file installed (flash content; the code is the native build)."
+        except (OSError, ValueError) as e:
+            import_msg = f"Install failed: {e}"
+            print(import_msg, file=sys.stderr)
+    from .recovery import PedalMode
+    pedal = PedalMode(flash)
     sim = Sim(flash)
     model_file.load(sim, a.model)
     if sim.boot():
@@ -563,7 +634,12 @@ def main(argv=None):
         print(f"no usable sound card ({e}); using a silent timer-driven device", file=sys.stderr)
         live = Live(sim, "null")
         live.open(use_input=False, buffer_frames=512)
-    win = Window(sim, live, a)
+    win = Window(sim, live, a, pedal)
+    def finished(patch):                                     # runs in the server thread
+        path = paths.SCRATCH / "flash_patch.json"
+        path.write_text(json.dumps(patch))
+        win.restartWith.emit(["--flash-patch", str(path)])
+    pedal.on_restart = finished
     if import_msg:
         win.tabs.setCurrentIndex(2)
         win.tweak_status.setText(import_msg)

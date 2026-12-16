@@ -125,8 +125,10 @@ class SimServer:
     """TCP side of the sim. Sockets live in their own threads; the thread that runs the sim calls `service()` between
     run slices (it moves requests into the sim and answers go back to the connection that is open)."""
 
-    def __init__(self, sim, port: int = DEFAULT_PORT, host: str = "127.0.0.1", io_lock: threading.Lock | None = None):
+    def __init__(self, sim, port: int = DEFAULT_PORT, host: str = "127.0.0.1", io_lock: threading.Lock | None = None,
+                 pedal=None):
         self.sim = sim
+        self.pedal = pedal                            # recovery.PedalMode: device record, recovery mode, firmware update
         self.io_lock = io_lock or threading.Lock()
         self.requests: queue.Queue[bytes] = queue.Queue()
         self.clients: list[socket.socket] = []
@@ -167,6 +169,13 @@ class SimServer:
                     if not chunk:
                         raise ConnectionError
                     body += chunk
+                if body.startswith(b"\x00"):                  # not SysEx: "what are you" (USB product + session)
+                    if self.pedal and body == b"\x00MODE":
+                        reply = self.pedal.describe()
+                        conn.sendall(struct.pack(">I", len(reply)) + reply)
+                    elif self.pedal and body == b"\x00RECOVERY":      # the footswitch combo at power-on (scripts, tests)
+                        self.pedal.enter_recovery()
+                    continue
                 self.requests.put(body)
         except (ConnectionError, OSError):
             with self.lock:
@@ -176,19 +185,28 @@ class SimServer:
 
     def service(self):
         """Call from the sim's thread (headless) or from a timer thread (live window)."""
+        outs = []
         while True:
             try:
-                self.sim.midi_in(self.requests.get_nowait())
+                request = self.requests.get_nowait()
             except queue.Empty:
                 break
+            replies = self.pedal.handle(request) if self.pedal else None
+            if replies is None:
+                self.sim.midi_in(request)
+            else:
+                outs += replies
         if not self.io_lock.acquire(blocking=False):
+            self._send(outs)
             return
         try:
-            outs = []
             while (out := self.sim.midi_out()) is not None:
                 outs.append(out)
         finally:
             self.io_lock.release()
+        self._send(outs)
+
+    def _send(self, outs):
         for out in outs:
             frame = struct.pack(">I", len(out)) + out
             with self.lock:
