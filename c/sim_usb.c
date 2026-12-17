@@ -89,16 +89,52 @@ void sim_usb_audio_flag(int on)
     else if (!s_usbRefused) s_usbHostStreaming = 1;      /* a new stream is refused while the sound card is off */
 }
 
-/* ---- tuner capture: no signal source yet ---- */
+/* ---- tuner capture: rising zero crossings of the guitar input (left channel), like the pedal's edge timer.
+ * Crossing times are interpolated inside the sample; intervals are in 48 MHz ticks, newest first. ---- */
 static bool s_tunerRunning;
+static uint32_t s_tunerIv[GP100_TUNER_FACTORY_INTERVAL_COUNT];
+static unsigned s_tunerCount;
+static uint32_t s_tunerEdges;
+static uint64_t s_tunerSample, s_tunerLastEdgeSample;
+static double s_tunerLastEdge = -1.0, s_tunerPeak;
+static int32_t s_tunerPrev;
+static bool s_tunerArmed;
+void sim_tuner_feed(const int32_t *block, unsigned frames, unsigned channels)
+{
+    const double ticks = 48000000.0 / SIM_SAMPLE_RATE;
+    for (unsigned i = 0; i < frames; ++i, ++s_tunerSample) {
+        int32_t x = block[i * channels];
+        double a = x < 0 ? -(double)x : (double)x;
+        s_tunerPeak = a > s_tunerPeak ? a : s_tunerPeak * 0.9995;
+        double thr = s_tunerPeak * 0.3;
+        if (s_tunerPeak < 20000.0) { s_tunerArmed = false; s_tunerLastEdge = -1.0; s_tunerPrev = x; continue; }  /* silence */
+        if (x < -thr) s_tunerArmed = true;
+        if (s_tunerArmed && s_tunerPrev < 0 && x >= 0) {
+            double t = (double)s_tunerSample - 1.0 + (double)-s_tunerPrev / (double)(x - s_tunerPrev);
+            if (s_tunerLastEdge >= 0.0) {
+                memmove(&s_tunerIv[1], &s_tunerIv[0], sizeof(s_tunerIv) - sizeof(s_tunerIv[0]));
+                s_tunerIv[0] = (uint32_t)((t - s_tunerLastEdge) * ticks + 0.5);
+                if (s_tunerCount < GP100_TUNER_FACTORY_INTERVAL_COUNT) ++s_tunerCount;
+            }
+            s_tunerLastEdge = t;
+            s_tunerLastEdgeSample = s_tunerSample;
+            ++s_tunerEdges;
+            s_tunerArmed = false;
+        }
+        s_tunerPrev = x;
+    }
+}
 void GP100_TunerCaptureInit(void) {}
-bool GP100_TunerCaptureStart(void) { s_tunerRunning = true; return true; }
+bool GP100_TunerCaptureStart(void) { s_tunerRunning = true; s_tunerCount = 0; s_tunerLastEdge = -1.0; return true; }
 void GP100_TunerCaptureStop(void) { s_tunerRunning = false; }
 bool GP100_TunerCaptureIsRunning(void) { return s_tunerRunning; }
 bool GP100_TunerCaptureReadIntervals(uint32_t intervals[GP100_TUNER_FACTORY_INTERVAL_COUNT], uint32_t *sequence)
 {
-    (void)intervals; (void)sequence;
-    return false;
+    *sequence = s_tunerEdges;
+    if (!s_tunerRunning || s_tunerCount < GP100_TUNER_FACTORY_INTERVAL_COUNT ||
+        s_tunerSample - s_tunerLastEdgeSample > SIM_SAMPLE_RATE / 10u) return false;
+    memcpy(intervals, s_tunerIv, sizeof(s_tunerIv));
+    return true;
 }
 uint32_t GP100_TunerCaptureClockHz(void) { return 468750u; }
 

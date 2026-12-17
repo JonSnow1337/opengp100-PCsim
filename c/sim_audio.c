@@ -67,6 +67,7 @@ void sim_audio_hw_boundary(void)
     {
         int32_t in[SIM_BLOCK_SAMPLES];
         s_io.read_block(s_io.user, in);
+        sim_tuner_feed(in, SIM_BLOCK_FRAMES, SIM_BLOCK_SAMPLES / SIM_BLOCK_FRAMES);
         for (unsigned i = 0; i < SIM_BLOCK_SAMPLES; ++i) s_rx[half][i] = (int32_t)((uint32_t)in[i] << 8);
     }
     else

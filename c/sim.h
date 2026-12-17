@@ -9,6 +9,9 @@
 #define SIM_SAMPLE_RATE 44100u
 #define SIM_BLOCK_FRAMES 64u
 #define SIM_BLOCK_SAMPLES 128u
+
+/* Tuner capture (sim_usb.c): fed with every captured input block. */
+void sim_tuner_feed(const int32_t *block, unsigned frames, unsigned channels);
 #define SIM_DISPLAY_W 128u
 #define SIM_DISPLAY_H 160u
 

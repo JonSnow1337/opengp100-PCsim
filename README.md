@@ -1,10 +1,13 @@
 # GP-100 PC simulator
 
 The real OpenGP100 firmware C runs natively on the PC. Only the hardware is replaced. A pedal-clock model decides which
-audio blocks are "late" (the crackle). Plan: `notes/PLAN_sim.md`. Status and limits: `notes/SIM_MORNING_REPORT.md`.
-Outside the git repo on purpose; builds against `git/gp100-mods/firmware/opengp100/sources`. Output goes to `scratch/sim/`.
+audio blocks are "late" (the crackle).
 
-Use the repo venv (`PY=~/gp100/git/gp100-mods/.venv/bin/python`).
+![The simulator window](docs/window.png)
+
+Builds against the OpenGP100 firmware sources (`gp100-mods/firmware/opengp100/sources`). Output goes to `scratch/sim/`.
+
+Use the repo venv (`PY=path/to/venv/bin/python`).
 
     ./build.sh                                   # Linux build -> scratch/sim/build
     ./build-windows.sh                           # Windows cross-build (zig) -> scratch/sim/win/build
