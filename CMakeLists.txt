@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(gp100sim LANGUAGES C)
 
-set(GP100_SOURCES "" CACHE PATH "OpenGP100 firmware sources (git/gp100-mods/firmware/opengp100/sources)")
+set(GP100_SOURCES "" CACHE PATH "OpenGP100 firmware sources (<gp100-mods>/firmware/opengp100/sources)")
 if(NOT EXISTS "${GP100_SOURCES}/cmake/core.cmake")
     message(FATAL_ERROR "Set -DGP100_SOURCES=<repo>/firmware/opengp100/sources")
 endif()

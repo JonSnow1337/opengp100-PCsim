@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[2]
-PERF = ROOT / "sim" / "perf_emu"
-PY = ROOT / "scratch" / "sim" / "perfenv2" / "bin" / "python"
-FLASH = ROOT / "scratch" / "sim" / "flash.bin"
+from gp100sim import paths
+PERF = Path(__file__).resolve().parents[1] / "perf_emu"
+PY = paths.SCRATCH / "perfenv2" / "bin" / "python"
+FLASH = paths.SCRATCH / "flash.bin"
 
 pytestmark = pytest.mark.skipif(not (PY.exists() and shutil.which("arm-none-eabi-gcc") and FLASH.exists()),
                                 reason="needs perf_emu/setup.sh, arm-none-eabi-gcc and the sim flash image")
@@ -17,7 +17,7 @@ pytestmark = pytest.mark.skipif(not (PY.exists() and shutil.which("arm-none-eabi
 
 @pytest.fixture(scope="module")
 def elf():
-    path = ROOT / "scratch" / "sim" / "arm" / "perf.elf"
+    path = paths.SCRATCH / "arm" / "perf.elf"
     subprocess.run([str(PERF / "build.sh")], check=True, capture_output=True)
     assert path.exists()
     return path
@@ -48,6 +48,6 @@ def test_more_effects_more_instructions(elf):
 
 
 def test_repo_untouched():
-    repo = ROOT / "git" / "gp100-mods"
+    repo = paths.REPO
     out = subprocess.run(["git", "-C", str(repo), "status", "--short"], capture_output=True, text=True).stdout
     assert out.strip() == ""

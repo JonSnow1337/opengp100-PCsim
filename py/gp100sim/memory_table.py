@@ -53,7 +53,7 @@ def table(elf: Path) -> dict:
 
 
 def newest_elf():
-    found = sorted(paths.ROOT.glob("scratch/**/gp100_stock_slot.elf"), key=lambda p: p.stat().st_mtime)
+    found = sorted(paths.SCRATCH.glob("**/gp100_stock_slot.elf"), key=lambda p: p.stat().st_mtime)
     return found[-1] if found else None
 
 
@@ -64,7 +64,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     elf = a.elf or newest_elf()
     if not elf:
-        sys.exit("no ELF given and none found under scratch/")
+        sys.exit("no ELF given and none found under the output folder")
     t = table(elf)
     a.out.write_text(json.dumps(t, indent=1))
     for r in t["regions"]:

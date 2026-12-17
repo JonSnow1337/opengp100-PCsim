@@ -150,7 +150,7 @@ def main(argv=None):
     ap.add_argument("--settle", type=float, default=3.0, help="seconds to wait after building a chain")
     ap.add_argument("--seconds", type=float, default=3.0, help="seconds measured per chain")
     ap.add_argument("--out", type=Path)
-    ap.add_argument("--repo", help="path of git/gp100-mods (default: next to this tool)")
+    ap.add_argument("--repo", help="path of the gp100-mods repo (default: next to this tool)")
     ap.add_argument("--sim-port", type=int, help="measure a running gp100sim.serve instead of a pedal")
     ap.add_argument("--nam-anyway", action="store_true", help="build the NAM chains even without a stored capture (sim)")
     ap.add_argument("--yes", action="store_true", help="do not wait for you to switch Windows audio (sim only makes sense)")

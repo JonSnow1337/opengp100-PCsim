@@ -1,8 +1,7 @@
 #!/bin/sh
-# Build the sim (Linux). Output goes to ~/gp100/scratch/sim/build, never into sim/ or the repo.
+# Build the sim (Linux). Output: out/build (override: GP100_SIM_BUILD). Needs the gp100-mods repo (GP100_MODS).
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
-OUT="${GP100_SIM_BUILD:-$HERE/../scratch/sim/build}"
-FW="${GP100_SOURCES:-$HERE/../git/gp100-mods/firmware/opengp100/sources}"
-cmake -S "$HERE" -B "$OUT" -DGP100_SOURCES="$FW" -DCMAKE_BUILD_TYPE=Release
-cmake --build "$OUT" -j"$(nproc)"
+. "$HERE/env.sh"
+cmake -S "$HERE" -B "$SIM_BUILD" -DGP100_SOURCES="$SIM_FW" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$SIM_BUILD" -j"$(nproc)"

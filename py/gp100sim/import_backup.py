@@ -3,7 +3,7 @@
     python -m gp100sim.import_backup MY.ogpbackup [--flash FILE]     (close the sim window first)
 
 Make the backup with the app: Update pedal tab -> Back up user data (pedal connected, not shared with anything else).
-The default flash is the one the window uses (scratch/sim/flash.bin). Only the user-data sectors are replaced;
+The default flash is the one the window uses (out/flash.bin). Only the user-data sectors are replaced;
 the factory cabinets, drums and firmware in the image stay as they are. The backup file is only read."""
 import argparse
 import sys

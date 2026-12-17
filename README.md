@@ -5,17 +5,28 @@ audio blocks are "late" (the crackle).
 
 ![The simulator window](docs/window.png)
 
-Builds against the OpenGP100 firmware sources (`gp100-mods/firmware/opengp100/sources`). Output goes to `scratch/sim/`.
+## Setup
 
-Use the repo venv (`PY=path/to/venv/bin/python`).
+You need:
+- **The OpenGP100 repo**, [gp100-mods](https://github.com/JonSnow1337/gp100-mods). The sim compiles its firmware sources and the Editor connection uses its app code.
+  Clone it next to this folder (`gp100-mods/` and `gp100-sim/` side by side) or set `GP100_MODS=/path/to/gp100-mods`.
+- **Linux or WSL** with `cmake` and a C compiler. For the Windows build also `python3 -m venv` (it installs zig).
+- **Python 3** with `PySide6`, `numpy` and `pytest` (the gp100-mods venv has them).
+- **Your own 8 MB SPI flash dump** of the pedal (Valeton firmware V2.1) and **an OpenGP100 update `.bin`** (a release, or built from gp100-mods).
+  The Valeton dump is not included and must not be shared.
 
-    ./build.sh                                   # Linux build -> scratch/sim/build
-    ./build-windows.sh                           # Windows cross-build (zig) -> scratch/sim/win/build
-    cd py && $PY -m gp100sim.make_flash          # flash image (Valeton dump + flashable update) -> scratch/sim/flash_base.bin
-    cd py && $PY -m gp100sim [--wav guitar.wav] [--backend null] [--fresh]    # the window (sound, screen, knobs, panels)
-    $PY -m pytest -q tests                       # all tests (about 1 min)
+## Build and run
 
-Headless: `scratch/sim/build/gp100sim-cli --flash F --in di.wav --out out.wav --script steps.txt --screens DIR --perf perf.csv`.
+    ./build.sh                                   # Linux build -> out/build
+    ./build-windows.sh                           # Windows cross-build (zig) -> out/win/build
+    cd py
+    python -m gp100sim.make_flash --dump DUMP.bin --update OPENGP100.bin    # flash image -> out/flash_base.bin
+    python -m gp100sim [--wav guitar.wav] [--backend null] [--fresh]         # the window: sound, screen, knobs, panels
+
+Output goes to `out/` (override with `GP100_SIM_OUT`). To use other firmware sources set `GP100_SOURCES`.
+Tests: `python -m pytest -q tests` (about 1 min, after the build and make_flash).
+
+Headless: `out/build/gp100sim-cli --flash F --in di.wav --out out.wav --script steps.txt --screens DIR --perf perf.csv`.
 SysEx over TCP (port 47100, 4-byte length + raw SysEx): started by the window, or `python -m gp100sim.serve --flash F`.
 Calibration against a pedal: `python -m gp100sim.calibrate` then `python -m gp100sim.fit FILE.json` (read-only on the pedal).
 

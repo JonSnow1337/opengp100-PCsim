@@ -45,6 +45,10 @@ def main() -> None:
                         help="another update file: take its factory presets and boot animation")
     parser.add_argument("--out", type=Path, default=BASE_FLASH)
     args = parser.parse_args()
+    for name, path in (("--dump (your own SPI flash dump of the pedal)", args.dump), ("--update (an OpenGP100 .bin, see README)", args.update)):
+        if not path.exists():
+            raise SystemExit(f"missing {name}: {path}")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     extra = args.presets_from.read_bytes() if args.presets_from else None
     args.out.write_bytes(build(args.dump.read_bytes(), args.update.read_bytes(), extra))
     print(f"wrote {args.out}")

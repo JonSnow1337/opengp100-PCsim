@@ -1,5 +1,5 @@
 """Simulator window:  python -m gp100sim [--flash FILE] [--wav FILE | --input device] [--backend null] [--port 47100]
-(from ~/gp100/sim/py with the repo's .venv; on Windows with the Windows .venv of the app, which has PySide6).
+(from sim/py, with a Python that has PySide6, numpy and the gp100-mods dependencies).
 
 Left: the pedal screen (4x) and the controls. Right: Audio, Performance and Tweak panels.
 Keys: Z / X footswitch - / +, Left / Right turn PARA, Return press PARA (hold = long press), U J / I K / O L quick knobs 1 2 3 up / down,
@@ -589,7 +589,7 @@ def default_flash(fresh: bool) -> Path:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--flash", type=Path, help="flash image (default scratch/sim/flash.bin; writes persist there)")
+    ap.add_argument("--flash", type=Path, help="flash image (default out/flash.bin; writes persist there)")
     ap.add_argument("--fresh", action="store_true", help="start from the factory image again")
     ap.add_argument("--wav", type=Path, help="play this WAV in a loop as the guitar signal")
     ap.add_argument("--input", choices=["device", "wav", "silence"], default=None)
