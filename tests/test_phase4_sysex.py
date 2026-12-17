@@ -89,5 +89,6 @@ def test_edit_changes_the_sound(sim, repo_src):
     wet = sim.take_output()
     n = min(len(dry), len(wet))
     assert np.abs(dry).max() > 0.0
-    assert np.abs(wet[:n] - dry[:n]).max() > 0.05        # clearly different
+    peak = max(np.abs(dry).max(), np.abs(wet).max())
+    assert np.abs(wet[:n] - dry[:n]).max() > 0.1 * peak  # clearly different (the level depends on the master volume)
     assert np.sqrt((wet ** 2).mean()) != pytest.approx(np.sqrt((dry ** 2).mean()), rel=0.05)

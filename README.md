@@ -12,15 +12,16 @@ You need:
   Clone it next to this folder (`gp100-mods/` and `gp100-sim/` side by side) or set `GP100_MODS=/path/to/gp100-mods`.
 - **Linux or WSL** with `cmake` and a C compiler. For the Windows build also `python3 -m venv` (it installs zig).
 - **Python 3** with `PySide6`, `numpy` and `pytest` (the gp100-mods venv has them).
-- **Your own 8 MB SPI flash dump** of the pedal (Valeton firmware V2.1) and **an OpenGP100 update `.bin`** (a release, or built from gp100-mods).
-  The Valeton dump is not included and must not be shared.
+- **An OpenGP100 update `.bin`** (a gp100-mods release, or built from it).
+- Optional: **your own 8 MB SPI flash dump** of the pedal, to start with your pedal's settings (otherwise factory settings, e.g. master volume 50).
+  Never share a dump.
 
 ## Build and run
 
     ./build.sh                                   # Linux build -> out/build
     ./build-windows.sh                           # Windows cross-build (zig) -> out/win/build
     cd py
-    python -m gp100sim.make_flash --dump DUMP.bin --update OPENGP100.bin    # flash image -> out/flash_base.bin
+    python -m gp100sim.make_flash --update OPENGP100.bin [--dump DUMP.bin]    # flash image -> out/flash_base.bin
     python -m gp100sim [--wav guitar.wav] [--backend null] [--fresh]         # the window: sound, screen, knobs, panels
 
 Output goes to `out/` (override with `GP100_SIM_OUT`). To use other firmware sources set `GP100_SOURCES`.
