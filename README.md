@@ -7,14 +7,13 @@ audio blocks are "late" (the crackle).
 
 ## Setup
 
-You need:
-- **The OpenGP100 repo**, [gp100-mods](https://github.com/JonSnow1337/gp100-mods). The sim compiles its firmware sources and the Editor connection uses its app code.
-  Clone it next to this folder (`gp100-mods/` and `gp100-sim/` side by side) or set `GP100_MODS=/path/to/gp100-mods`.
-- **Linux or WSL** with `cmake` and a C compiler. For the Windows build also `python3 -m venv` (it installs zig).
-- **Python 3** with `PySide6`, `numpy` and `pytest` (the gp100-mods venv has them).
-- **An OpenGP100 update `.bin`** (a gp100-mods release, or built from it).
-- Optional: **your own 8 MB SPI flash dump** of the pedal, to start with your pedal's settings (otherwise factory settings, e.g. master volume 50).
-  Never share a dump.
+Requirements:
+- [gp100-mods](https://github.com/JonSnow1337/gp100-mods): the sim builds its firmware sources and uses its app code.
+  Clone it next to this folder or set `GP100_MODS=/path/to/gp100-mods`.
+- Linux or WSL with `cmake` and a C compiler (the Windows build is cross-compiled from there).
+- Python 3 with `PySide6`, `numpy` and `pytest`.
+- An OpenGP100 update `.bin` (from a gp100-mods release).
+- Optional: an 8 MB SPI flash dump of your pedal, to start with its settings (otherwise factory settings).
 
 ## Build and run
 
@@ -33,4 +32,4 @@ Calibration against a pedal: `python -m gp100sim.calibrate` then `python -m gp10
 
 Window keys: Z/X footswitch, Left/Right turn PARA, Return PARA, U J / I K / O L quick knobs, G Global, M Drum, E Edit, V Save, Esc Exit.
 
-Phase 5 (cycle costs from the real ARM build, placement experiments): `perf_emu/README.md`.
+Cycle costs from the real ARM build and placement experiments: `perf_emu/README.md`.
